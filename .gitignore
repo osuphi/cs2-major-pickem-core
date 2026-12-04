@@ -1,0 +1,7 @@
+*
+!/.gitignore
+!/*.py
+!/*.cpp
+!/README.md
+!/requirements.txt
+!/LICENSE-window-elo.txt
