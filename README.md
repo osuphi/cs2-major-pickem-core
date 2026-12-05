@@ -41,6 +41,8 @@ python exact_swiss.py forecast.json
 
 自带胜率时，输入包含 `seeds`、`all_bo3` 和 `models`。每个模型需要正数 `weight` 和按种子顺序排列的 16×16 `bo3` 矩阵；混合赛制还需要 `bo1`。第 i 行第 j 列表示 i 战胜 j 的概率，反向两格之和须为 1。传入赛前矩阵可避免对已完赛结果重复计权。所有比赛、名单、模型输出和参赛者作业由调用者在本地提供。
 
-## 来源
+## 许可证与来源
 
-瑞士轮配对依据 Valve 的 Major 补充规则。窗口 Elo 参考 holygodly 的实现，其 MIT 许可随附于本仓库。[Valve 规则](https://github.com/ValveSoftware/counter-strike_rules_and_regs/blob/main/major-supplemental-rulebook.md) · [Elo 参考实现](https://github.com/holygodly/CS2-Major-ELO-PickEm-Predictor) · [ML 参考项目](https://github.com/holygodly/CS2-Major-ML-PickEm-Predictor)
+本项目的全部源码和文档采用 MIT 许可证。项目版权署名为 osuphi，许可文件同时保留了窗口 Elo 参考项目的原始版权声明。[查看完整许可证](LICENSE)
+
+瑞士轮配对依据 Valve 的 Major 补充规则。窗口 Elo 参考 holygodly 的实现。[Valve 规则](https://github.com/ValveSoftware/counter-strike_rules_and_regs/blob/main/major-supplemental-rulebook.md) · [Elo 参考实现](https://github.com/holygodly/CS2-Major-ELO-PickEm-Predictor) · [ML 参考项目](https://github.com/holygodly/CS2-Major-ML-PickEm-Predictor)
