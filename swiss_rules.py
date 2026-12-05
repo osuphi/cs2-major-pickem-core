@@ -11,13 +11,23 @@ PAIRING_PRIORITY = tuple(
 
 
 def choose_round_2_3_pairs(teams, match_history):
-    unpaired = list(teams)
-    pairs = []
-    while unpaired:
-        strongest = unpaired.pop(0)
-        candidates = range(len(unpaired) - 1, -1, -1)
-        opponent = next((i for i in candidates if unpaired[i] not in match_history[strongest]), -1)
-        pairs.append((strongest, unpaired.pop(opponent)))
+    # Try the lowest seed first, but backtrack if that strands a rematch.
+    def match(remaining):
+        if not remaining:
+            return []
+        first = remaining[0]
+        for i in range(len(remaining) - 1, 0, -1):
+            opponent = remaining[i]
+            if opponent in match_history[first]:
+                continue
+            rest = match(remaining[1:i] + remaining[i + 1:])
+            if rest is not None:
+                return [(first, opponent), *rest]
+        return None
+
+    pairs = match(list(teams))
+    if pairs is None:
+        raise ValueError("Invalid round two or three group: no rematch-free pairing")
     return pairs
 
 
